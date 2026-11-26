@@ -65,6 +65,24 @@ const KEY = "sbe-a1-v1";
 const DEF = { bank: [], best: {}, attempts: 0, fluency: false, eyesFree: false, module: 1, log: [], arVoice: "claude", days: [] };
 // Cross-device sync: the signed-in viewer's own db document. Anonymous or outside viewers keep local-only progress.
 let DB = null, DBPATH = "", SYNC_READY = false, SAVE_T = null;
+// Diagnostics: a visible log of what the microphone did, so problems can be read off the screen.
+let DIAG = [];
+function diag(m) { DIAG = [...DIAG.slice(-9), new Date().toLocaleTimeString("ar-EG") + " " + m]; window.dispatchEvent(new Event("diag")); }
+function DiagPanel() {
+  const [, force] = useState(0);
+  useEffect(() => {
+    const f = () => force((x) => x + 1);
+    window.addEventListener("diag", f);
+    const ua = navigator.userAgent;
+    diag("المتصفح: " + (/Android/.test(ua) ? "أندرويد" : /iPhone|iPad/.test(ua) ? "آيفون" : "كمبيوتر") + (window.claude ? " · داخل claude.ai" : " · صفحة مستقلة"));
+    return () => window.removeEventListener("diag", f);
+  }, []);
+  return h("div", { className: "card", style: { fontSize: 12 } },
+    h("div", { className: "lbl" }, "🔎 حالة الميكروفون (للتشخيص)"),
+    DIAG.length
+      ? DIAG.map((l, k) => h("div", { key: k, className: "muted", style: { fontSize: 12, margin: 0 } }, l))
+      : h("div", { className: "muted" }, "لسه ماحصلش حاجة."));
+}
 const dayKey = (d) => new Date(d).toISOString().slice(0, 10);
 const withToday = (days = []) => (days.includes(dayKey(Date.now())) ? days : [...days, dayKey(Date.now())]);
 function streakOf(days) {
@@ -489,7 +507,10 @@ function RecorderSR({ onDone, lang }) {
         live.current = (prev.current + " " + cur).trim();
         setTxt(live.current);
       };
+      r.onstart = () => diag("الميكروفون (الطريقة العادية) اتفتح");
+      r.onresult = ((prev) => (e) => { diag("اتسمع (عادي): " + e.results[e.results.length - 1][0].transcript); prev(e); })(r.onresult);
       r.onerror = (e) => {
+        diag("خطأ الميكروفون: " + e.error);
         if (e.error === "not-allowed" || e.error === "service-not-allowed") {
           want.current = false; setOn(false);
           setMsg("الميكروفون مقفول. اكتب الجملة تحت واضغط قيّم ردي.");
@@ -526,7 +547,7 @@ function Recorder({ onDone, lang, auto }) {
     let alive = true;
     Promise.resolve()
       .then(() => (window.claude && window.claude.use ? window.claude.use("dictation") : null))
-      .then((d) => { if (alive) { setDict(d || null); setReady(true); } })
+      .then((d) => { diag("ميكروفون الصفحة: " + (d ? "متاح" : "مش متاح، بنستخدم الطريقة العادية")); if (alive) { setDict(d || null); setReady(true); } })
       .catch(() => { if (alive) setReady(true); });
     return () => { alive = false; };
   }, []);
@@ -547,8 +568,9 @@ function RecorderDict({ dict, onDone, lang, auto }) {
   useEffect(() => {
     try {
       dict.onPartial(({ text }) => setTxt((fin.current + " " + text).trim()));
-      dict.onFinal(({ text }) => { fin.current = (fin.current + " " + text).trim(); setTxt(fin.current); });
+      dict.onFinal(({ text }) => { diag("اتسمع: " + text); fin.current = (fin.current + " " + text).trim(); setTxt(fin.current); });
       dict.onState(({ state, reason }) => {
+        diag("الحالة: " + state + (reason ? " (" + reason + ")" : ""));
         setOn(state === "listening");
         if (state === "listening") wasOn.current = true;
         if (state === "idle" && wasOn.current) {
@@ -746,7 +768,7 @@ function Practice({ st, upd, sess, setSess, onTurn, onFinish, onScored, stage, s
     h("div", { className: "bar", style: { marginBottom: 10 } }, stages.map((s, k) => h("button", {
       key: k, className: "btn" + (stage === k + 1 ? " p" : ""), onClick: () => { setStage(k + 1); setOpen(null); },
     }, (k + 1) + ". " + s))),
-    body);
+    h(DiagPanel), body);
 }
 
 function Translate({ onSave }) {
