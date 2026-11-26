@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Business English A1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light}
+body{background:#fbfaf6;color:#1e293b;font-family:Cairo,system-ui,sans-serif;margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));line-height:1.6}
+h2{font-size:18px;margin:6px 0 10px}
+button{-webkit-tap-highlight-color:transparent}
+button:focus-visible,textarea:focus-visible{outline:3px solid #0d9488;outline-offset:2px}
+.app{max-width:28rem;margin:0 auto;min-height:100vh;padding-bottom:120px;box-sizing:border-box}
+.hdr{position:sticky;top:0;z-index:10;background:#0f766e;color:#fff;padding:14px 16px 14px;border-radius:0 0 20px 20px}
+.main{padding:12px 0}
+.card{background:#fff;border:1px solid #d6f0ec;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.lbl{font-size:13px;font-weight:700;color:#0f766e;margin-bottom:4px}
+.en{font-family:Inter,system-ui,sans-serif;font-size:20px;font-weight:600;line-height:1.5;direction:ltr;text-align:left;color:#1e293b}
+.ph{font-size:18px;font-weight:700;color:#78350f;background:#fef3c7;border-radius:12px;padding:10px 12px;margin-top:8px;line-height:1.9}
+.eg{font-size:16px;color:#334155;background:#f1f5f9;border-radius:12px;padding:10px 12px;margin-top:8px;line-height:1.9}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{min-height:48px;padding:10px 14px;border-radius:14px;border:1px solid #99f6e4;background:#fff;color:#0f766e;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+.btn.p{background:#0f766e;color:#fff;border-color:#0f766e}
+.btn.w{background:#fff;border-color:#cbd5e1;color:#334155}
+.btn.amb{background:#fef3c7;color:#78350f;border-color:#fcd34d}
+.btn.full{width:100%}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.5}
+.bar{display:flex;gap:6px;flex-wrap:wrap}
+.bar .btn{flex:1 1 auto}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:28rem;box-sizing:border-box;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#fff;border-top:1px solid #ccfbf1;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:20}
+.nav button{min-height:56px;border:0;background:none;border-radius:12px;color:#64748b;font-family:inherit;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer}
+.nav button.on{background:#ccfbf1;color:#0f766e}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:flex-end;justify-content:center;z-index:30}
+.sheet{background:#fbfaf6;width:100%;max-width:28rem;max-height:90vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.score{font-size:40px;font-weight:800;color:#0f766e}
+.muted{color:#64748b;font-size:14px;line-height:1.8;margin:4px 0}
+textarea{width:100%;box-sizing:border-box;min-height:48px;border:1px solid #cbd5e1;border-radius:14px;padding:10px 12px;font-family:Inter,Cairo,sans-serif;font-size:16px;background:#fff;color:#1e293b;margin-top:8px}
+input[type=text]{width:100%;box-sizing:border-box;min-height:48px;border:1px solid #cbd5e1;border-radius:14px;padding:10px 12px;font-family:Inter,Cairo,sans-serif;font-size:16px;background:#fff;margin-top:8px}
+.live{min-height:56px;background:#f0fdfa;border:1px dashed #5eead4;border-radius:14px;padding:10px 12px;font-family:Inter,sans-serif;direction:ltr;text-align:left;font-size:17px;margin-top:10px;line-height:1.5}
+.tag{display:inline-block;font-size:12px;font-weight:700;background:#e0f2fe;color:#075985;border-radius:999px;padding:3px 10px}
+.good{color:#047857}
+.bad{color:#b45309}
+.chunk{border:1px solid #99f6e4;border-radius:16px;padding:12px;background:#fff;margin-top:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<div id="root"></div>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
+<script>
+const h = React.createElement;
+const { useState, useEffect, useRef } = React;
+document.documentElement.lang = "ar";
+document.documentElement.dir = "rtl";
+
+/* ---------- Storage (try/catch everywhere) ---------- */
+const KEY = "sbe-a1-v1";
+const DEF = { bank: [], best: {}, attempts: 0, fluency: false, eyesFree: false, module: 1, log: [], arVoice: "claude", days: [] };
+// Cross-device sync: the signed-in viewer's own db document. Anonymous or outside viewers keep local-only progress.
+let DB = null, DBPATH = "", SYNC_READY = false, SAVE_T = null;
+const dayKey = (d) => new Date(d).toISOString().slice(0, 10);
+const withToday = (days = []) => (days.includes(dayKey(Date.now())) ? days : [...days, dayKey(Date.now())]);
+function streakOf(days) {
+  const set = new Set(days), d = new Date();
+  if (!set.has(dayKey(d))) d.setDate(d.getDate() - 1);
+  let n = 0;
+  while (set.has(dayKey(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+const load = () => { try { return { ...DEF, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch (e) { return { ...DEF }; } };
+const saveSt = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+
+/* ---------- Voices: force native English, Egyptian Arabic for coach ---------- */
+const synth = window.speechSynthesis;
+function pickVoice(list) {
+  const vs = synth ? synth.getVoices() : [];
+  for (const p of list) {
+    const v = vs.find((x) => x.lang && x.lang.replace("_", "-").toLowerCase().indexOf(p.toLowerCase()) === 0);
+    if (v) return v;
+  }
+  return null;
+}
+let TTS = null; // Claude's voice when granted ("tts"); the device voice otherwise
+let AR_PREF = "claude"; // Egyptian Arabic voice choice, set from the Progress tab
+function speak(text, lang, rate) {
+  if (!text) return;
+  if (TTS && (lang === "en" || (lang === "ar" && AR_PREF === "claude"))) {
+    const opts = lang === "ar" ? { rate: rate || 1, language: "ar" } : { rate: rate || 1 };
+    TTS.speak(text, opts).catch(() => speakSys(text, lang, rate));
+    return;
+  }
+  speakSys(text, lang, rate);
+}
+function speakSys(text, lang, rate) {
+  if (!synth || !text) return;
+  try {
+    synth.cancel();
+    const en = lang === "en";
+    const v = pickVoice(en ? ["en-US", "en-GB", "en"] : ["ar-EG", "ar"]);
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = v ? v.lang : en ? "en-US" : "ar-EG";
+    if (v) u.voice = v;
+    u.rate = rate || 1;
+    synth.speak(u);
+  } catch (e) {}
+}
+
+/* ---------- Helpers ---------- */
+const S = (a) => ({ en: a[0], ph: a[1], eg: a[2] });
+const norm = (s) => (s || "").toLowerCase().replace(/[^a-z\s]/g, " ").split(/\s+/).filter(Boolean);
+const POLITE = /\b(please|thank|thanks|could|would|sorry|sure|great|okay|appreciate)\b/i;
+const STOP = new Set(["a", "an", "the", "to", "is", "are", "be", "do", "it", "i", "you", "we", "me", "my", "your", "on", "in", "at", "of", "for", "so", "and", "just", "that", "this"]);
+const expand = (s) => (s || "").replace(/\bI'm\b/gi, "I am").replace(/\blet's\b/gi, "let us").replace(/\bcan't\b/gi, "cannot").replace(/\bdon't\b/gi, "do not").replace(/\bwon't\b/gi, "will not");
+// Share of the model answer's content words the user said. Forgives word order and filler, not wrong meaning.
+// Same idea in different words counts as a match (send ~ forward, check ~ look, reply ~ get back).
+const CANON = { forward: "send", share: "send", sent: "send", review: "check", look: "check", verify: "check", checked: "check", reply: "back", answer: "back", respond: "back", inform: "tell", complete: "finish", done: "finish", finished: "finish", updated: "update", confirmed: "confirm" };
+const canon = (w) => CANON[w] || w;
+function match(said, ref) {
+  const a = norm(expand(said)).map(canon), b = norm(expand(ref)).map(canon).filter((w) => !STOP.has(w));
+  if (!b.length) return 0;
+  const pool = a.slice();
+  let c = 0;
+  b.forEach((w) => { const i = pool.indexOf(w); if (i > -1) { c++; pool.splice(i, 1); } });
+  return c / b.length;
+}
+
+/* Arabish / literal mistakes the coach catches */
+const MISTAKES = [
+  { re: /\bi (will |am )?(come |coming )?back to you\b/i, bad: "I will back to you", en: "I will get back to you.", ph: "آي ويل جيت باك تو يو.", eg: "‘هرجعلك’ ترجمة حرفية من العربي. الأشيك: “I will get back to you”." },
+  { re: /\bopen the mail\b/i, bad: "Open the mail", en: "Check the email.", ph: "تشيك ذا إيميل.", eg: "‘افتح الميل’ مش بتتقال في الشغل. قول “Check the email” أو راجع الإيميل." },
+  { re: /\bi need from you\b/i, bad: "I need from you", en: "Could you please send it?", ph: "كود يو بليز سند إت؟", eg: "‘محتاج منك’ جملة تقيلة. الأهدى والأشيك: “Could you please…”." },
+  { re: /\bclose the call\b/i, bad: "Close the call", en: "End the call.", ph: "إند ذا كول.", eg: "‘اقفل المكالمة’ بالإنجليزي بنقول “End the call”." },
+  { re: /\bi am agree\b/i, bad: "I am agree", en: "I agree.", ph: "آي أجري.", eg: "‘I am agree’ غلط. الصح “I agree” من غير am." },
+  { re: /\bsend me the file quick\b/i, bad: "Send me the file quick", en: "Could you send me the file, please?", ph: "كود يو سند مي ذا فايل، بليز؟", eg: "“Send me the file quick” جافة شوية. الأهدى: “Could you send me the file, please?”." },
+  { re: /\bi am not understanding\b/i, bad: "I am not understanding", en: "I do not understand.", ph: "آي دو نوت أندرستاند.", eg: "“I am not understanding” مش بتتقال. الصح: “I do not understand”." },
+  { re: /\bmake a meeting\b|\bmake the meeting\b/i, bad: "Make a meeting", en: "Let us schedule a meeting.", ph: "ليت آس سكيدجول إي ميتنج.", eg: "بنقول “schedule a meeting” مش “make a meeting”." },
+  { re: /\btake the decision\b/i, bad: "Take the decision", en: "We need to make a decision.", ph: "وي نيد تو ميك إي ديسيجن.", eg: "‘خد القرار’ بالإنجليزي بنقول “make a decision”." },
+  { re: /\bconfirm me\b/i, bad: "Confirm me", en: "Could you please confirm?", ph: "كود يو بليز كونفيرم؟", eg: "“Confirm me” جافة. قول “Could you please confirm?”." },
+  { re: /\bsee the matter\b/i, bad: "See the matter", en: "Let me look into it.", ph: "ليت مي لوك إنتو إت.", eg: "‘أشوف الموضوع’ بالإنجليزي “look into it”." },
+  { re: /\binform you\b/i, bad: "I want to inform you", en: "I want to let you know.", ph: "آي وونت تو ليت يو نو.", eg: "“inform you” رسمية زيادة. الأسهل: “let you know”." },
+  { re: /\ba question to you\b/i, bad: "A question to you", en: "I have a question for you.", ph: "آي هاف إي كويستشن فور يو.", eg: "بنقول “a question for you” مش “to you”." },
+];
+
+function evaluate(said, turn) {
+  const best = turn.r.reduce((b, r) => (match(said, r.en) > match(said, b.en) ? r : b), turn.r[0]);
+  const clarity = Math.round(match(said, best.en) * 10);
+  const polite = POLITE.test(said) ? 10 : 4;
+  const bw = norm(best.en).filter((w) => w.length > 3);
+  const sw = norm(said);
+  const fit = bw.length ? Math.round((bw.filter((w) => sw.includes(w)).length / bw.length) * 10) : 0;
+  const hits = MISTAKES.filter((m) => m.re.test(said));
+  const overall = Math.max(0, Math.round((clarity + polite + fit) / 3) - hits.length);
+  return { best, clarity, polite, fit, overall, hits };
+}
+
+/* ---------- Content: 3 modules x 8 scenarios, 2 turns each ---------- */
+const MODS = [
+  { n: 1, name: "متابعة الموردين والزملا", desc: "تابع طلباتك وكلم الموردين والزملا بأدب من غير ما تضغط." },
+  { n: 2, name: "اطلب توضيح بأدب", desc: "مش فاهم؟ مفيش مشكلة. اطلب الإعادة بجمل جاهزة ومهذبة." },
+  { n: 3, name: "حدّث مديرك بسرعة", desc: "قول إيه اللي خلصته وإيه اللي جاي في جمل قصيرة وواضحة." },
+];
+
+const SC = [
+  { id: "1-1", m: 1, t: "تأخير في التوريد", sit: "الموقف: المورد بلغك إن الطلبية اتأخرت، وانت عايز تتابع معاه.",
+    turns: [
+      { c: ["Hello, the delivery will be late by two days.", "هيلو، ذا ديليفري ويل بي ليت باي تو ديز", "أهلاً، التسليم هيتأخر يومين"],
+        r: [["Thank you for the update. Could you please send a new date?", "ثانك يو فور ذا أبديت. كود يو بليز سند إيه نيو ديت؟", "شكراً على التحديث. ممكن تبعتلي ميعاد جديد من فضلك؟"],
+            ["Okay. Please call me when the order is ready.", "أوكيه بليز كول مي ون ذا أوردر إيز ريدي", "تمام. كلمني لما الطلبية تبقى جاهزة"]] },
+      { c: ["The new date is Monday morning.", "ذا نيو ديت إيز مانداي مورنينج", "الميعاد الجديد يوم الاتنين الصبح"],
+        r: [["Thank you. I will check and update my team.", "ثانك يو. آي ويل تشيك آند أبديت ماي تيم", "شكراً. هتابع وأبلغ فريقي."],
+            ["Perfect, Monday morning works for us.", "بيرفكت، مانداي مورنينج ورك فور أص", "ممتاز، الاتنين الصبح مناسب لينا"]] } ] },
+  { id: "1-2", m: 1, t: "متابعة التقرير مع زميلتك", sit: "الموقف: زميلتك وعدتك بتقرير المبيعات النهارده، وانت عايز تعرف وصل فين.",
+    turns: [
+      { c: ["Sorry, the sales report is not ready yet.", "ساري، ذا سيلز ريبورت إيز نوت ريدي يت", "آسفة، تقرير المبيعات لسه مش جاهز"],
+        r: [["No problem. When will it be ready?", "نو برابلم. وين ويل إت بي ريدي؟", "ولا يهمك. هيبقى جاهز إمتى؟"],
+            ["Could you please send me the draft by three?", "كود يو بليز سند مي ذا درافت باي ثري؟", "ممكن تبعتلي المسودة الساعة تلاتة من فضلك؟"]] },
+      { c: ["I will send the draft in one hour.", "آي ويل سند ذا درافت إن وان آوار", "هبعتلك المسودة بعد ساعة"],
+        r: [["Great, thank you for your help.", "جريت، ثانك يو فور يور هيلب", "تمام، شكراً على مساعدتك"],
+            ["Thanks. Please let me know if you need more time.", "ثانكس. بليز ليت مي نو إف يو نيد مور تايم", "شكراً. قولي لو محتاج وقت أكتر"]] } ] },
+  { id: "1-3", m: 1, t: "فاتورة مش موجودة", sit: "الموقف: المورد مبعتش الفاتورة، وانت محتاجها عشان تقفل الحساب.",
+    turns: [
+      { c: ["We sent the invoice last week.", "وي سنت ذا إنفويس لاست ويك", "إحنا بعتنا الفاتورة الأسبوع اللي فات"],
+        r: [["Could you please send it again? I cannot find it.", "كود يو بليز سند إت إيجين؟ آي كانوت فايند إت", "ممكن تبعتهالي تاني من فضلك؟ مش لاقيها"],
+            ["Thank you. Can you check your email for it?", "ثانك يو. كان يو تشيك يور إيميل فور إت؟", "شكراً. ممكن تتأكد من الإيميل بتاعك؟"]] },
+      { c: ["I found it. I will send it to you now.", "آي فاوند إت. آي ويل سند إت تو يو ناو", "لقيتها. هبعتهالك دلوقتي"],
+        r: [["Thank you so much. I appreciate it.", "ثانك يو سو ماتش. آي أبريشيت إت", "شكراً جداً. أنا مقدر ده"],
+            ["Perfect. Please send it to my email, not the old one.", "بيرفكت. بليز سند إت تو ماي إيميل، نوت ذا أولد وان", "تمام. ابعتها على الإيميل الجديد مش القديم"]] } ] },
+  { id: "1-4", m: 1, t: "اتفاق على ميعاد الاجتماع", sit: "الموقف: عايز تتفق مع زميلك على ميعاد اجتماع الفريق.",
+    turns: [
+      { c: ["Can we move the team meeting to Tuesday?", "كان وي موف ذا تيم ميتنج تو تيوزدي؟", "ممكن نقدم اجتماع الفريق ليوم الثلاثاء؟"],
+        r: [["Yes, Tuesday works for me.", "يس، تيوزدي ورك فور مي", "أيوه، الثلاثاء مناسب ليا"],
+            ["Sure. What time is good for you?", "شور. وات تايم إيز جود فور يو؟", "تمام. أنهي ساعة مناسبة ليك؟"]] },
+      { c: ["Ten am is good for me.", "تن آم إيز جود فور مي", "الساعة عشرة مناسبة ليا"],
+        r: [["Perfect. I will send the invite now.", "بيرفكت. آي ويل سند ذا إنفايت ناو", "تمام. هبعت الدعوة دلوقتي"],
+            ["Thanks. Could you please add the team to it?", "ثانكس. كود يو بليز آد ذا تيم تو إت؟", "شكراً. ممكن تضيف الفريق في الدعوة؟"]] } ] },
+  { id: "1-5", m: 1, t: "سؤال عن المخزون", sit: "الموقف: عايز تعرف في مخزون ولا لأ قبل ما تأكد طلب العميل.",
+    turns: [
+      { c: ["Hi, we have only ten boxes left.", "هاي، وي هاف أونلي تن بوكسز ليفت", "أهلاً، فاضل عشرة كراتين بس"],
+        r: [["Thank you. Can you check if we have more in stock?", "ثانك يو. كان يو تشيك إف وي هاف مور إن ستوك؟", "شكراً. ممكن تشوفي لو فيه كمية تانية في المخزن؟"],
+            ["Okay. Please call me back in ten minutes.", "أوكيه بليز كول مي باك إن تن منتس", "تمام. كلميني تاني بعد عشر دقايق"]] },
+      { c: ["We have thirty boxes in stock now.", "وي هاف ثيرتي بوكسز إن ستوك ناو", "فيه تلاتين كرتونة في المخزن دلوقتي"],
+        r: [["Great. I will confirm the order with the customer.", "جريت. آي ويل كونفيرم ذا أوردر ويذ ذا كاستمر", "ممتاز. هأكد الطلب مع العميل"],
+            ["Thanks a lot. Please reserve them for us.", "ثانكس إي لوت. بليز ريزيرف ذيم فور أص", "شكراً جداً. احجزهم لينا لو سمحت"]] } ] },
+  { id: "1-6", m: 1, t: "متابعة موافقة العميل", sit: "الموقف: العميل لسه مردش على الإيميل، وانت عايز تتابع معاه بأدب.",
+    turns: [
+      { c: ["I am still reviewing the contract.", "آي إيم ستيل ريفيوينج ذا كونتراكت", "لسه براجع العقد"],
+        r: [["I understand. When can you give me feedback?", "آي أندرستاند. وين كان يو جيف مي فيدباك؟", "فاهم. إمتى تقدر تبعتلي ملاحظاتك؟"],
+            ["Could you please tell me the date for the answer?", "كود يو بليز تل مي ذا ديت فور ذا آنسر؟", "ممكن تقولي ميعاد الرد من فضلك؟"]] },
+      { c: ["I will reply by Friday.", "آي ويل رابلاي باي فرايداي", "هرد عليك يوم الجمعة"],
+        r: [["Thank you. Friday is perfect for us.", "ثانك يو. فرايداي إيز بيرفكت فور أص", "شكراً. الجمعة مناسبة جداً لينا"],
+            ["Great. Please send me a quick reminder on Friday.", "جريت. بليز سند مي إي كويك ريمايندر أون فرايداي", "تمام. ابعتلي تذكير سريع يوم الجمعة"]] } ] },
+  { id: "1-7", m: 1, t: "متابعة تذكرة الدعم الفني", sit: "الموقف: الكمبيوتر بتاعك وقف، وانت بتتابع مع الدعم الفني.",
+    turns: [
+      { c: ["We are working on your ticket now.", "وي آر وركينج أون يور تيكيت ناو", "إحنا شغالين على الطلب بتاعك دلوقتي"],
+        r: [["Thank you. Do you have an update for me?", "ثانك يو. دو يو هاف آن أبديت فور مي؟", "شكراً. فيه تحديث ليا؟"],
+            ["Could you please call me when it is fixed?", "كود يو بليز كول مي ون إت إيز فيكسد؟", "ممكن تكلمني لما يتصلح من فضلك؟"]] },
+      { c: ["It will take one more hour.", "إت ويل تيك وان مور آوار", "هياخد ساعة كمان"],
+        r: [["Okay, I will wait. Thank you for your help.", "أوكيه، آي ويل ويت. ثانك يو فور يور هيلب", "تمام، هستنى. شكراً على مساعدتك"],
+            ["Could you please send me the new time?", "كود يو بليز سند مي ذا نيو تايم؟", "ممكن تبعتلي الميعاد الجديد؟"]] } ] },
+  { id: "1-8", m: 1, t: "تقسيم الشغل على العرض", sit: "الموقف: انت وزميلك لازم تقسموا الشغل على العرض الجديد.",
+    turns: [
+      { c: ["Can you do the slides for the meeting?", "كان يو دو ذا سلايدز فور ذا ميتنج؟", "تقدر تعمل الشرايح بتاعة الاجتماع؟"],
+        r: [["Yes, I can do the slides. Can you check the numbers?", "يس، آي كان دو ذا سلايدز. كان يو تشيك ذا نامبرز؟", "أيوه، أقدر أعمل الشرايح. تقدر تراجع الأرقام؟"],
+            ["Sure, I will do it. Let us finish by Thursday.", "شور، آي ويل دو إت. ليت آس فينيش باي ثيرزدي", "تمام، هعملها. نخلص يوم الخميس"]] },
+      { c: ["Okay. Who will send the final file?", "أوكيه. هو ويل سند ذا فاينال فايل؟", "تمام. مين هيبعت الملف النهائي؟"],
+        r: [["I will send the final file to you.", "آي ويل سند ذا فاينال فايل تو يو", "أنا هبعتلك الملف النهائي"],
+            ["Can you please check it before we send it?", "كان يو بليز تشيك إت بيفور وي سند إت؟", "ممكن تراجعه قبل ما نبعته من فضلك؟"]] } ] },
+
+  { id: "2-1", m: 2, t: "ماسمعتش الميعاد صح", sit: "الموقف: في كول مع العميل، وانت ماسمعتش الميعاد صح.",
+    turns: [
+      { c: ["The deadline is the fifteenth.", "ذا ديدلاين إيز ذا فيفتينث", "الميعاد هو الخامس عشر"],
+        r: [["Sorry, could you repeat the date, please?", "ساري، كود يو ريبيت ذا ديت، بليز؟", "آسف، ممكن تعيد الميعاد لو سمحت؟"],
+            ["I am sorry. Did you say the fifteenth of May?", "آي إم ساري. ديد يو سي ذا فيفتينث أوف مي؟", "آسف. قلت الخامس عشر من مايو؟"]] },
+      { c: ["Yes, the fifteenth of May.", "يس، ذا فيفتينث أوف مي", "أيوه، الخامس عشر من مايو"],
+        r: [["Thank you. I will write it down now.", "ثانك يو. آي ويل رايت إت داون ناو", "شكراً. هكتبه دلوقتي"],
+            ["Thanks. Can you send it in an email too?", "ثانكس. كان يو سند إت إن آن إيميل تو؟", "شكراً. ممكن تبعته كمان في إيميل؟"]] } ] },
+  { id: "2-2", m: 2, t: "تعليمات مش واضحة من المدير", sit: "الموقف: المدير بيدّيك تعليمات بسرعة، وانت مش فاهم قصده.",
+    turns: [
+      { c: ["Please update the file before tomorrow.", "بليز أبديت ذا فايل بيفور تومورو", "من فضلك حدّث الملف قبل بكرة"],
+        r: [["Could you explain what you need to change?", "كود يو إكسبلين وات يو نيد تو تشينج؟", "ممكن توضحلي إيه اللي محتاج أغيره؟"],
+            ["I want to understand. Which part is the priority?", "آي وونت تو أندرستاند. ويتش بارت إيز ذا برايوريتي؟", "عايز أفهم. أنهي جزء هو الأهم؟"]] },
+      { c: ["Update the numbers in the table, please.", "أبديت ذا نامبرز إن ذا تيبل، بليز", "حدّث الأرقام في الجدول من فضلك"],
+        r: [["Okay, I will update the numbers in the table.", "أوكيه، آي ويل أبديت ذا نامبرز إن ذا تيبل", "تمام، هحدّث الأرقام في الجدول"],
+            ["Thank you. Do you want the old format too?", "ثانك يو. دو يو وونت ذا أولد فورمات تو؟", "شكراً. عايزه بالشكل القديم كمان؟"]] } ] },
+  { id: "2-3", m: 2, t: "كلمة مش واضحة من العميل", sit: "الموقف: العميل بيتكلم بسرعة، وفيه كلمة ماوصلتش ليك.",
+    turns: [
+      { c: ["We need the new part by next week.", "وي نيد ذا نيو بارت باي نكست ويك", "إحنا محتاجين القطعة الجديدة الأسبوع الجاي"],
+        r: [["Sorry, what was the word you said? The part?", "ساري، وات وازّ ذا وورد يو سيد؟ ذا بارت؟", "آسف، قلت إيه بالظبط؟ القطعة؟"],
+            ["Could you say that again, more slowly, please?", "كود يو سي ذات إيجين، مور سلولي، بليز؟", "ممكن تعيدها تاني بهدوء من فضلك؟"]] },
+      { c: ["Yes, the part for the machine. Sorry.", "يس، ذا بارت فور ذا ماشين. ساري", "أيوه، القطعة بتاعة الماكينة. آسف"],
+        r: [["Thank you. Now I understand. I will check the stock.", "ثانك يو. ناو آي أندرستاند. آي ويل تشيك ذا ستوك", "شكراً. دلوقتي فهمت. هشوف المخزون"],
+            ["No problem. Can you send me the part number?", "نو برابلم. كان يو سند مي ذا بارت نامبر؟", "ولا يهمك. ممكن تبعتلي رقم القطعة؟"]] } ] },
+  { id: "2-4", m: 2, t: "تهجية الاسم", sit: "الموقف: بتسجل اسم العميل في السيستم، والاسم صعب.",
+    turns: [
+      { c: ["My name is Sara Ali.", "ماي نيم إيز سارة علي", "اسمي سارة علي"],
+        r: [["Could you spell your name, please?", "كود يو سبيل يور نيم، بليز؟", "ممكن تتهجى اسمك لو سمحت؟"],
+            ["Sorry, how do you spell your last name?", "ساري، هاو دو يو سبيل يور لاست نيم؟", "آسف، اسم العيلة بتاعك بيتكتب إزاي؟"]] },
+      { c: ["S, A, R, A. That is my first name.", "إس، إيه، آر، إيه. دات إيز ماي فيرست نيم", "إس إيه آر إيه. ده اسمي الأول"],
+        r: [["Thank you. Got it. S, A, R, A.", "ثانك يو. جوت إت. إس، إيه، آر، إيه", "شكراً. فهمت. إس إيه آر إيه"],
+            ["Thank you. Let me repeat it to check.", "ثانك يو. ليت مي ريبيت إت تو تشيك", "شكراً. خليني أعيدها عشان أتأكد"]] } ] },
+  { id: "2-5", m: 2, t: "اطلب تتكلم أبطأ", sit: "الموقف: الزميل بيتكلم بسرعة في الاجتماع، وانت محتاج تفهم.",
+    turns: [
+      { c: ["The new system starts next month.", "ذا نيو سيستم ستاردس نكست مانث", "السيستم الجديد بيبدأ الشهر الجاي"],
+        r: [["Can you speak a little slower, please?", "كان يو سبيك إي ليتل سلوار، بليز؟", "ممكن تتكلم أبطأ شوية لو سمحت؟"],
+            ["Sorry, I am a little lost. Can you explain again?", "ساري، آي إم إي ليتل لوست. كان يو إكسبلين إيجين؟", "آسف، تايه شوية. ممكن توضح تاني؟"]] },
+      { c: ["Sure. The system will help us work faster.", "شور. ذا سيستم ويل هيلب آس ورك فاستر", "تمام. السيستم هيساعدنا نشتغل أسرع"],
+        r: [["Thank you. So, when do we start?", "ثانك يو. سو، وين دو وي ستارت؟", "شكراً. طيب، إحنا هنبدأ إمتى؟"],
+            ["Got it. Thanks for explaining slowly.", "جوت إت. ثانكس فور إكسبليننج سلولي", "فهمت. شكراً على الشرح ببطء"]] } ] },
+  { id: "2-6", m: 2, t: "تأكيد الميعاد", sit: "الموقف: عايز تتأكد من ميعاد الاجتماع قبل ما تكتبه في الكالندر.",
+    turns: [
+      { c: ["Let us meet on Wednesday at two.", "ليت آس ميت أون ونزداي آت تو", "خلينا نتقابل يوم الأربع الساعة اتنين"],
+        r: [["Just to confirm, that is Wednesday at two p m?", "جاست تو كونفيرم، دات إيز ونزداي آت تو بي إم؟", "عشان أتأكد، ده الأربع الساعة اتنين الضهر؟"],
+            ["Can you confirm the time in writing, please?", "كان يو كونفيرم ذا تايم إن رايتنج، بليز؟", "ممكن تأكدلي الميعاد كتابةً لو سمحت؟"]] },
+      { c: ["Yes, Wednesday at two p m. Is that okay?", "يس، ونزداي آت تو بي إم. إيز دات أوكيه؟", "أيوه، الأربع الساعة اتنين. تمام كده؟"],
+        r: [["Yes, that is perfect. Thank you.", "يس، دات إيز بيرفكت. ثانك يو", "أيوه، تمام جداً. شكراً"],
+            ["Great. I will send the invite now.", "جريت. آي ويل سند ذا إنفايت ناو", "ممتاز. هبعت الدعوة دلوقتي"]] } ] },
+  { id: "2-7", m: 2, t: "معنى كلمة في الشغل", sit: "الموقف: المدير قال كلمة في الشغل ومش فاهم قصده بالظبط.",
+    turns: [
+      { c: ["Please prepare a quick summary for me.", "بليز بريبير إي كويك سامري فور مي", "من فضلك جهزلي ملخص سريع"],
+        r: [["What do you mean by summary, exactly?", "وات دو يو مين باي سامري، إكزاكتلي؟", "قصدك إيه بالملخص بالظبط؟"],
+            ["Could you show me an example, please?", "كود يو شو مي آن إيجزامبل، بليز؟", "ممكن تورّيني مثال لو سمحت؟"]] },
+      { c: ["A summary is three or four short lines.", "إي سامري إيز ثري أور فور شورت لاينز", "الملخص يعني تلات أو أربع سطور قصيرة"],
+        r: [["Got it. Three lines is clear. Thank you.", "جوت إت. ثري لاينز إيز كلير. ثانك يو", "فهمت. تلات سطور واضح. شكراً"],
+            ["Okay. I will send it by email today.", "أوكيه. آي ويل سند إت باي إيميل توداي", "تمام. هبعته على الإيميل النهارده"]] } ] },
+  { id: "2-8", m: 2, t: "اطلب الكلام مكتوب", sit: "الموقف: الكلام في الكول مش واضح، وعايز تطلب المعلومات مكتوبة.",
+    turns: [
+      { c: ["We will discuss the plan on the call.", "وي ويل ديسكس ذا بلان أون ذا كول", "هنتكلم في الخطة في الكول"],
+        r: [["Could you please send the plan in writing?", "كود يو بليز سند ذا بلان إن رايتنج؟", "ممكن تبعت الخطة مكتوبة من فضلك؟"],
+            ["It helps me understand better. Thank you.", "إت هيلبس مي أندرستاند بيتر. ثانك يو", "ده بيساعدني أفهم أحسن. شكراً"]] },
+      { c: ["Okay. I will write the main points in an email.", "أوكيه. آي ويل رايت ذا مين بوينتس إن آن إيميل", "تمام. هكتب النقاط الأساسية في إيميل"],
+        r: [["Thank you. I will check it and reply.", "ثانك يو. آي ويل تشيك إت آند رابلاي", "شكراً. هراجعه وأرد عليك"],
+            ["Great. Can you send it by tomorrow morning?", "جريت. كان يو سند إت باي تومورو مورنينج", "ممتاز. ممكن تبعته بكرة الصبح؟"]] } ] },
+
+  { id: "3-1", m: 3, t: "ستاند أب الصبح", sit: "الموقف: في الستاند أب الصبح، لازم تقول إيه اللي عملته وإيه اللي هتعمله.",
+    turns: [
+      { c: ["What did you do yesterday?", "وات ديد يو دو ييسترداي", "إنت عملت إيه امبارح؟"],
+        r: [["Yesterday I finished the report and sent it.", "ييسترداي آي فينيشت ذا ريبورت آند سنت إت", "امبارح خلصت التقرير وبعته"],
+            ["Yesterday I called two suppliers about the order.", "ييسترداي آي كولد تو سابلايرز أباوت ذا أوردر", "امبارح كلمت اتنين موردين عن الطلبية"]] },
+      { c: ["And what will you do today?", "آند وات ويل يو دو توداي؟", "وإنت هتعمل إيه النهارده؟"],
+        r: [["Today I will check the stock and update the file.", "توداي آي ويل تشيك ذا ستوك آند أبديت ذا فايل", "النهارده هشوف المخزون وأحدّث الملف"],
+            ["Today I will finish the slides for the meeting.", "توداي آي ويل فينيش ذا سلايدز فور ذا ميتنج", "النهارده هخلص شرايح الاجتماع"]] } ] },
+  { id: "3-2", m: 3, t: "الشغل اتأخر", sit: "الموقف: الشغل اتأخر يوم عن الميعاد، وانت لازم تبلّغ المدير.",
+    turns: [
+      { c: ["How is the new website going?", "هاو إيز ذا نيو ويبسايت جوينج؟", "الموقع الجديد ماشي إزاي؟"],
+        r: [["It is a little late. I will be one day late.", "إت إيز إي ليتل ليت. آي ويل بي وان داي ليت", "متأخر شوية. هتأخر يوم"],
+            ["Sorry, the team needs more time for testing.", "ساري، ذا تيم نيدز مور تايم فور تيستينج", "آسف، الفريق محتاج وقت أكتر للتجربة"]] },
+      { c: ["Okay. Thank you for telling me early.", "أوكيه. ثانك يو فور تيلينج مي إيرلي", "تمام. شكراً إنك قلتلي بدري"],
+        r: [["I will send you a new plan by Friday.", "آي ويل سند يو إي نيو بلان باي فرايداي", "هبعتلك خطة جديدة يوم الجمعة"],
+            ["Thank you. Can we talk about it after lunch?", "ثانك يو. كان وي توك أباوت إت أفتر لانش؟", "شكراً. ممكن نتكلم فيها بعد الغدا؟"]] } ] },
+  { id: "3-3", m: 3, t: "الشغل خلص", sit: "الموقف: خلصت الشغل، وعايز تبلّغ المدير إنه جاهز.",
+    turns: [
+      { c: ["Is the task finished?", "إيز ذا تاسك فينيشت؟", "الشغل خلص؟"],
+        r: [["Yes, the task is finished. I sent it to you.", "يس، ذا تاسك إيز فينيشت. آي سنت إت تو يو", "أيوه، الشغل خلص. بعتهولك"],
+            ["Yes, it is done. Please check it when you can.", "يس، إت إيز دان. بليز تشيك إت ون يو كان", "أيوه، خلص. راجعه أول ما تقدر"]] },
+      { c: ["Great work. Do you need anything else?", "جريت وورك، دو يو نيد إنيثينج إلس؟", "شغل حلو. محتاج حاجة تانية؟"],
+        r: [["No, thank you. Everything is ready now.", "نو، ثانك يو. إيفريثينج إيز ريدي ناو", "لأ، شكراً. كله جاهز دلوقتي"],
+            ["Not right now. I will call you if I need help.", "نوت رايت ناو. آي ويل كول يو إف آي نيد هيلب", "لأ دلوقتي. هكلمك لو احتجت مساعدة"]] } ] },
+  { id: "3-4", m: 3, t: "مستني الموافقة", sit: "الموقف: الشغل خلص بس مستني الموافقة من المدير.",
+    turns: [
+      { c: ["Did you send the budget to the manager?", "ديد يو سند ذا باجت تو ذا مانيجر؟", "بعتّ الميزانية للمدير؟"],
+        r: [["Yes, I sent it. I am waiting for approval now.", "يس، آي سنت إت. آي إم ويتينج فور أبروفال ناو", "أيوه، بعته. مستني الموافقة دلوقتي"],
+            ["I sent it this morning. Still waiting for a reply.", "آي سنت إت ذيس مورنينج. ستيل ويتينج فور إي ريبلاي", "بعته الصبح. لسه مستني رد"]] },
+      { c: ["Okay. I will check with him after the meeting.", "أوكيه. آي ويل تشيك ويذ هيم أفتر ذا ميتنج", "تمام. هكلمه بعد الاجتماع"],
+        r: [["Thank you. I will update you tomorrow.", "ثانك يو. آي ويل أبديت يو تومورو", "شكراً. هحدثك بكرة"],
+            ["Great. Please let me know when he replies.", "جريت. بليز ليت مي نو ون هي ريبلايز", "تمام. قولي أول ما يرد"]] } ] },
+  { id: "3-5", m: 3, t: "تطمين العميل إن المشروع ماشي", sit: "الموقف: العميل بيسأل المشروع ماشي إزاي، وانت عايز تطمنه.",
+    turns: [
+      { c: ["How is the project going? Are we on time?", "هاو إيز ذا بروجكت جوينج؟ آر وي أون تايم؟", "المشروع ماشي إزاي؟ إحنا في الميعاد؟"],
+        r: [["Yes, the project is on track. We are on time.", "يس، ذا بروجكت إيز أون ترانك. وي آر أون تايم", "أيوه، المشروع ماشي زي ما هو متفق. إحنا في الميعاد"],
+            ["Everything is going well. We finish next Monday.", "إيفريثينج إيز جوينج ويل. وي فينيش نكست مانداي", "كل حاجة ماشية كويس. هنخلص الاتنين الجاي"]] },
+      { c: ["Good. Can you send me a short update?", "جود. كان يو سند مي إي شورت أبديت؟", "كويس. ممكن تبعتلي تحديث قصير؟"],
+        r: [["Sure. I will send it by email today.", "شور. آي ويل سند إت باي إيميل توداي", "تمام. هبعته على الإيميل النهارده"],
+            ["Thank you. I will send the update today.", "ثانك يو. آي ويل سند ذا أبديت توداي", "شكراً. هبعت التحديث النهارده"]] } ] },
+  { id: "3-6", m: 3, t: "فيه مشكلة واقفاني", sit: "الموقف: فيه مشكلة واقفاك، ومحتاج مساعدة من زميلك.",
+    turns: [
+      { c: ["What is the problem with the file?", "وات إيز ذا بروبلم ويذ ذا فايل؟", "فيه إيه مشكلة في الملف؟"],
+        r: [["I cannot open the file. Please help me.", "آي كانوت أوبن ذا فايل. بليز هيلب مي", "مش قادر أفتح الملف. ساعدني لو سمحت"],
+            ["Sorry, the file is locked. Can you check it?", "ساري، ذا فايل إيز لوكد. كان يو تشيك إت؟", "آسف، الملف مقفول. ممكن تشوفه؟"]] },
+      { c: ["I will try to unlock it now.", "آي ويل تراي تو أنلوك إت ناو", "هحاول أفتحه دلوقتي"],
+        r: [["Thank you. Please tell me when it is ready.", "ثانك يو. بليز تل مي ون إت إيز ريدي", "شكراً. قولي لما يبقى جاهز"],
+            ["Could you show me how you did it, please?", "كود يو شو مي هاو يو ديد إت، بليز؟", "ممكن تورّيني إزاي عملتها لو سمحت؟"]] } ] },
+  { id: "3-7", m: 3, t: "ملخص آخر اليوم", sit: "الموقف: آخر اليوم، لازم تبعت ملخص سريع للمدير.",
+    turns: [
+      { c: ["What did you finish today?", "وات ديد يو فينيش توداي؟", "خلصت إيه النهارده؟"],
+        r: [["Today I finished the report and checked the stock.", "توداي آي فينيشت ذا ريبورت آند تشيكت ذا ستوك", "النهارده خلصت التقرير وشفت المخزون"],
+            ["I finished the emails. Tomorrow I will start the slides.", "آي فينيشت ذا إيميلز. تومورو آي ويل ستارت ذا سلايدز", "خلصت الإيميلات. بكرة هبدأ الشرايح"]] },
+      { c: ["Good. What is still open for tomorrow?", "جود. وات إيز ستيل أوبن فور تومورو؟", "كويس. فيه إيه لسه مفتوح لبكرة؟"],
+        r: [["Only the budget is still open for tomorrow.", "أونلي ذا باجت إيز ستيل أوبن فور تومورو", "الميزانية بس لسه مفتوحة لبكرة"],
+            ["Nothing is open. Everything is done for today.", "ناثينج إيز أوبن. إيفريثينج إيز دان فور توداي", "مفيش حاجة مفتوحة. كله خلص النهارده"]] } ] },
+  { id: "3-8", m: 3, t: "بنود الاجتماع", sit: "الموقف: خلصت اجتماع، ولازم تقول مين هيعمل إيه.",
+    turns: [
+      { c: ["Who will send the notes after the meeting?", "هو ويل سند ذا نوتس أفتر ذا ميتنج؟", "مين هيبعت محضر الاجتماع بعد كده؟"],
+        r: [["I will send the notes by this afternoon.", "آي ويل سند ذا نوتس باي ذيس أفترنون", "أنا هبعت المحضر بعد الضهر ده"],
+            ["Sara will call the supplier, and I will check the price.", "سارة ويل كول ذا سابلايير، آند آي ويل تشيك ذا برايس", "سارة هتكلم المورد، وأنا هراجع السعر"]] },
+      { c: ["Great. Please send me the action list too.", "جريت. بليز سند مي ذا آكشن ليست تو", "تمام. ابعتلي قائمة الشغل كمان"],
+        r: [["Yes, I will send the action list today.", "يس، آي ويل سند ذا آكشن ليست توداي", "أيوه، هبعت قائمة الشغل النهارده"],
+            ["Thanks. I will remind everyone about the deadline.", "ثانكس. آي ويل ريمايند إيفريوان أباوت ذا ديدلاين", "شكراً. هفكّر الكل بالميعاد"]] } ] },
+].map((s) => ({ ...s, turns: s.turns.map((t) => ({ c: S(t.c), r: t.r.map(S) })) }));
+
+const RESCUE = [
+  S(["Hi, can you hear me well?", "هاي، كان يو هير مي ويل؟", "ألو، صوتي واضح عندك؟"]),
+  S(["Sorry, I am late. Can you repeat that?", "ساري، آي إم ليت. كان يو ريبيت ذات؟", "آسف إني اتأخرت. ممكن تعيد اللي قلته؟"]),
+  S(["Let me check and get back to you.", "ليت مي تشيك آند جيت باك تو يو", "خليني أراجع وأرجعلك بالرد"]),
+  S(["Could you please speak a little slower?", "كود يو بليز سبيك إي ليتل سلوار؟", "ممكن تتكلم أبطأ شوية لو سمحت؟"]),
+  S(["Can we start now? I am ready.", "كان وي ستارت ناو؟ آي إم ريدي", "نبدأ دلوقتي؟ أنا جاهز."]),
+];
+
+const KW = [
+  { k: ["هبعتلك", "هبعتهولك", "ابعتلك"], en: "I will send it to you today.", ph: "آي ويل سند إت تو يو توداي", eg: "هبعتهولك النهارده." },
+  { k: ["هتأخر", "متأخر"], en: "I will be a little late.", ph: "آي ويل بي إي ليتل ليت", eg: "هتأخر شوية، وهقولك على الميعاد الجديد." },
+  { k: ["موافق", "أوافق", "تمام كده"], en: "I agree. That is a good idea.", ph: "آي أجري. دات إيز إي جود آيديا", eg: "أنا موافق، دي فكرة كويسة." },
+  { k: ["مش فاهم", "مافهمتش"], en: "Sorry, I do not understand. Please explain.", ph: "ساري، آي دو نوت أندرستاند. بليز إكسبلين", eg: "آسف، مش فاهم. لو سمحت وضح." },
+  { k: ["هستنى ردك", "هستناك"], en: "I will wait for your reply.", ph: "آي ويل ويت فور يور ريبلاي", eg: "هستنى ردك." },
+  { k: ["التقرير"], en: "I will send the report today.", ph: "آي ويل سند ذا ريبورت توداي", eg: "هبعت التقرير النهارده." },
+  { k: ["نأجل", "الاجتماع بكرة"], en: "Can we move the meeting to tomorrow?", ph: "كان وي موف ذا ميتنج تو تومورو", eg: "ممكن نخلي الاجتماع بكرة؟" },
+  { k: ["شكرا", "شكراً"], en: "Thank you very much for your help.", ph: "ثانك يو فيري ماتش فور يور هيلب", eg: "شكراً جداً على مساعدتك." },
+  { k: ["اقفل المكالمة", "أنهي المكالمة"], en: "Let me end the call. Thank you.", ph: "ليت مي إند ذا كول. ثانك يو", eg: "خليني أنهي المكالمة. شكراً." },
+  { k: ["هكلمك"], en: "I will call you later.", ph: "آي ويل كول يو ليتر", eg: "هكلمك بعدين." },
+  { k: ["هراجع", "هشوف"], en: "I will check it and get back to you.", ph: "آي ويل تشيك إت آند جيت باك تو يو", eg: "هراجعه وأرجعلك." },
+  { k: ["الميعاد الجديد"], en: "Can you send me the new time?", ph: "كان يو سند مي ذا نيو تايم؟", eg: "ممكن تبعتلي الميعاد الجديد؟" },
+  { k: ["ساعدني", "محتاج مساعدة"], en: "Could you please help me?", ph: "كود يو بليز هيلب مي؟", eg: "ممكن تساعدني لو سمحت؟" },
+  { k: ["على التأخير", "آسف على"], en: "Sorry for the delay.", ph: "ساري فور ذا ديلي", eg: "آسف على التأخير." },
+  { k: ["بعتلك", "بعتهولك"], en: "I sent it to you already.", ph: "آي سنت إت تو يو أولريدي", eg: "بعتهولك قبل كده." },
+  { k: ["قولي لو", "قوليلي"], en: "Please let me know.", ph: "بليز ليت مي نو", eg: "قولي لو سمحت." },
+  { k: ["مش متأكد"], en: "I am not sure. Let me check.", ph: "آي إم نوت شور. ليت مي تشيك", eg: "مش متأكد. خليني أشوف." },
+  { k: ["لسه هنتقابل", "لسه الاجتماع"], en: "Are we still meeting today?", ph: "آر وي ستيل ميتينج توداي", eg: "لسه هنتقابل النهارده؟" },
+];
+const LIB = SC.flatMap((s) => s.turns.flatMap((t) => [t.c, ...t.r]));
+
+const NUMW = { "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten", "30": "thirty" };
+function translate(input) {
+  const txt = input.trim();
+  if (!txt) return null;
+  if (/[؀-ۿ]/.test(txt)) {
+    const hit = KW.find((x) => x.k.some((k) => txt.includes(k)));
+    return hit ? { en: hit.en, ph: hit.ph, eg: hit.eg } : null;
+  }
+  // Forgiving lookup: "2" counts as "two", and a close match is enough (speech is rarely exact).
+  const key = (s) => norm(s.replace(/\b\d+\b/g, (m) => NUMW[m] || m)).filter((w) => !STOP.has(w));
+  const q = key(txt);
+  if (!q.length) return null;
+  let best = null, bs = 0;
+  LIB.forEach((x) => {
+    const k = key(x.en), pool = q.slice();
+    let c = 0;
+    k.forEach((w) => { const i = pool.indexOf(w); if (i > -1) { c++; pool.splice(i, 1); } });
+    const sc = c / Math.max(k.length, q.length);
+    if (sc > bs) { bs = sc; best = x; }
+  });
+  return best && bs >= 0.6 ? { en: best.en, ph: best.ph, eg: best.eg } : null;
+}
+
+function modStat(best, m) {
+  const ids = SC.filter((s) => s.m === m).map((s) => s.id);
+  const vals = ids.map((id) => best[id]).filter((v) => v != null);
+  return { done: vals.length, total: ids.length, avg: vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null };
+}
+function unlocked(best, m) {
+  if (m === 1) return true;
+  const p = modStat(best, m - 1);
+  return p.done >= 4 && p.avg >= 7.5;
+}
+
+/* ---------- UI pieces ---------- */
+function PlayBtn({ text, rate, lbl }) {
+  return h("button", { className: "btn p", style: { flex: 1 }, onClick: () => speak(text, "en", rate) }, lbl);
+}
+function ArBtn({ text }) {
+  return h("button", { className: "btn w", style: { marginTop: 10, width: "100%" }, onClick: () => speak(text, "ar", 0.95) }, "اسمع الشرح بالمصري 🔊");
+}
+function Layers({ en, ph, eg }) {
+  return h("div", null,
+    h("div", { className: "card", style: { marginBottom: 8 } },
+      h("div", { className: "lbl" }, "1 · الجملة الإنجليزية"),
+      h("p", { className: "en" }, en),
+      h("div", { className: "row" },
+        h(PlayBtn, { text: en, rate: 0.85, lbl: "Replay Audio 🔊 0.85x" }),
+        h(PlayBtn, { text: en, rate: 1, lbl: "1.0x 🔊" }))),
+    h("div", { className: "card", style: { marginBottom: 8, background: "#fffdf5" } },
+      h("div", { className: "lbl", style: { color: "#92400e" } }, "2 · طريقة النطق بالحروف العربية"),
+      h("div", { className: "ph" }, ph),
+      h("p", { className: "muted", style: { fontSize: 12, marginTop: 6 } }, "النطق ده تقريبي عشان تقرأ بيه بس. الأدق دايماً الصوت.")),
+    h("div", { className: "card", style: { marginBottom: 8, background: "#f8fafc" } },
+      h("div", { className: "lbl", style: { color: "#475569" } }, "3 · المعنى بالمصري"),
+      h("div", { className: "eg" }, eg),
+      h(ArBtn, { text: eg })));
+}
+function Sentence({ en, ph, eg }) {
+  const [chunk, setChunk] = useState(false);
+  const ew = en.replace(/[.?!,]/g, "").split(" "), pw = ph.split(" ");
+  const half = Math.ceil(ew.length / 2);
+  const parts = [
+    { e: ew.slice(0, half).join(" "), p: pw.slice(0, half).join(" "), n: 1 },
+    { e: ew.slice(half).join(" "), p: pw.slice(half).join(" "), n: 2 },
+  ];
+  return h("div", null,
+    h(Layers, { en, ph, eg }),
+    h("button", { className: "btn", style: { width: "100%", marginBottom: 4, background: "#f0fdfa" }, onClick: () => setChunk(!chunk) },
+      "قسّم الجملة لمقطعين (Chunk-by-Chunk) " + (chunk ? "▲" : "▼")),
+    chunk && h("div", null, parts.map((x) =>
+      h("div", { key: x.n, className: "chunk" },
+        h("p", { className: "en", style: { fontSize: 18 } }, x.e),
+        h("div", { className: "ph", style: { fontSize: 16 } }, x.p),
+        h("div", { className: "row" }, h(PlayBtn, { text: x.e, rate: 0.85, lbl: "▶ المقطع " + x.n + " (0.85x)" }))))));
+}
+
+function RecorderSR({ onDone, lang }) {
+  const [on, setOn] = useState(false);
+  const [txt, setTxt] = useState("");
+  const [typed, setTyped] = useState("");
+  const [msg, setMsg] = useState("");
+  const rec = useRef(null), want = useRef(false), prev = useRef(""), live = useRef("");
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  useEffect(() => () => { want.current = false; try { rec.current && rec.current.abort(); } catch (e) {} }, []);
+  function start() {
+    if (!SR) { setMsg("الموبايل ده مش بيفتح الميكروفون هنا. اكتب الجملة تحت واضغط قيّم ردي."); return; }
+    try {
+      const r = new SR();
+      r.lang = lang || "en-US"; r.continuous = true; r.interimResults = true;
+      r.onresult = (e) => {
+        const cur = Array.from(e.results).map((x) => x[0].transcript).join(" ");
+        live.current = (prev.current + " " + cur).trim();
+        setTxt(live.current);
+      };
+      r.onerror = (e) => {
+        if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+          want.current = false; setOn(false);
+          setMsg("الميكروفون مقفول. اكتب الجملة تحت واضغط قيّم ردي.");
+        }
+      };
+      r.onend = () => {
+        if (want.current) { prev.current = live.current; try { r.start(); } catch (e) { want.current = false; setOn(false); } }
+        else setOn(false);
+      };
+      rec.current = r; want.current = true; prev.current = live.current;
+      setMsg(""); r.start(); setOn(true);
+    } catch (e) { setMsg("الميكروفون مش شغال دلوقتي. اكتب الجملة تحت."); }
+  }
+  function stop() { want.current = false; try { rec.current && rec.current.stop(); } catch (e) {} setOn(false); }
+  return h("div", { className: "card" },
+    h("div", { className: "lbl" }, "🎙️ ردّك بصوتك (الميكروفون مش هيقطع عليك)"),
+    h("div", { className: "row", style: { marginTop: 4 } },
+      !on ? h("button", { className: "btn p full", onClick: start }, "ابدأ الكلام 🎙️")
+          : h("button", { className: "btn amb full", onClick: stop }, "خلصت كلام ⏹")),
+    h("div", { className: "live", "aria-live": "polite" }, txt || (on ? "بسمعك... اتكلم براحتك" : "هنا هتشوف اللي بتقوله بالإنجليزي")),
+    h("textarea", { rows: 2, value: typed, placeholder: "أو اكتب الجملة هنا بالإنجليزي...", onChange: (e) => setTyped(e.target.value) }),
+    /iPhone|iPad/.test(navigator.userAgent) && h("p", { className: "muted" }, "على iPhone: لو الميكروفون مش شغال، افتح الصفحة من سفاري مش من الشاشة الرئيسية، أو اكتب الجملة."),
+    msg && h("p", { className: "muted bad" }, msg),
+    h("div", { className: "row" },
+      h("button", { className: "btn w", onClick: () => { setTxt(""); setTyped(""); live.current = ""; prev.current = ""; } }, "امسح"),
+      h("button", { className: "btn p", style: { flex: 1 }, onClick: () => { if (on) stop(); onDone((typed.trim() || txt.trim())); } }, "قيّم ردي ✓")));
+}
+
+// The viewer blocks the mic unless the page declares "dictation". Use it when granted; otherwise fall back.
+function Recorder({ onDone, lang, auto }) {
+  const [dict, setDict] = useState(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    Promise.resolve()
+      .then(() => (window.claude && window.claude.use ? window.claude.use("dictation") : null))
+      .then((d) => { if (alive) { setDict(d || null); setReady(true); } })
+      .catch(() => { if (alive) setReady(true); });
+    return () => { alive = false; };
+  }, []);
+  return dict ? h(RecorderDict, { dict, onDone, lang, auto }) : h(RecorderSR, { onDone, lang });
+}
+
+function RecorderDict({ dict, onDone, lang, auto }) {
+  const doneRef = useRef(onDone);
+  doneRef.current = onDone;
+  const wasOn = useRef(false);
+  const [on, setOn] = useState(false);
+  const [txt, setTxt] = useState("");
+  const [typed, setTyped] = useState("");
+  const [msg, setMsg] = useState("");
+  const fin = useRef("");
+  const txtRef = useRef(""), typedRef = useRef("");
+  txtRef.current = txt; typedRef.current = typed;
+  useEffect(() => {
+    try {
+      dict.onPartial(({ text }) => setTxt((fin.current + " " + text).trim()));
+      dict.onFinal(({ text }) => { fin.current = (fin.current + " " + text).trim(); setTxt(fin.current); });
+      dict.onState(({ state, reason }) => {
+        setOn(state === "listening");
+        if (state === "listening") wasOn.current = true;
+        if (state === "idle" && wasOn.current) {
+          wasOn.current = false;
+          const t = (typedRef.current || txtRef.current).trim();
+          if (auto && t) doneRef.current(t);
+        }
+        if (state !== "listening" && reason && reason !== "stopped" && reason !== "viewer_stopped") setMsg("الميكروفون وقف. اضغط ابدأ تاني أو اكتب الجملة.");
+      });
+    } catch (e) {}
+  }, [dict]);
+  const start = () => {
+    setMsg("");
+    dict.start(lang ? { language: lang } : undefined).catch((e) => setMsg(e && e.code === "not_granted"
+      ? "الميكروفون مقفول. اكتب الجملة تحت."
+      : e && e.code === "unavailable"
+      ? "الميكروفون مش متاح باللغة دي على جهازك. اكتب الجملة تحت."
+      : "الميكروفون مش متاح دلوقتي. اكتب الجملة تحت."));
+  };
+  const stop = () => { setOn(false); dict.stop().catch(() => {}); };
+  return h("div", { className: "card" },
+    h("div", { className: "lbl" }, "🎙️ ردّك بصوتك (الميكروفون مش هيقطع عليك)"),
+    h("div", { className: "row", style: { marginTop: 4 } },
+      !on ? h("button", { className: "btn p full", onClick: start }, "ابدأ الكلام 🎙️")
+          : h("button", { className: "btn amb full", onClick: stop }, "خلصت كلام ⏹")),
+    h("div", { className: "live", "aria-live": "polite" }, txt || (on ? "بسمعك... اتكلم براحتك" : "هنا هتشوف اللي بتقوله بالإنجليزي")),
+    h("textarea", { rows: 2, value: typed, placeholder: "أو اكتب الجملة هنا بالإنجليزي...", onChange: (e) => setTyped(e.target.value) }),
+    msg && h("p", { className: "muted bad" }, msg),
+    h("div", { className: "row" },
+      h("button", { className: "btn w", onClick: () => { setTxt(""); setTyped(""); fin.current = ""; } }, "امسح"),
+      h("button", { className: "btn p", style: { flex: 1 }, onClick: () => { if (on) stop(); onDone((typed.trim() || txt.trim())); } }, "قيّم ردي ✓")));
+}
+
+function Evaluation({ said, ev, onNext, last }) {
+  const b = ev.best;
+  const expl = ev.overall >= 8
+    ? "ممتاز يا بطل! الرد ده واضح ومهذب، والمدير أو العميل هيفهموك من أول مرة."
+    : "قربت أوي! الجملة الأسهل بتتقال زي ما هي من غير ما تفكر كلمة بكلمة. احفظها وقولها كذا مرة.";
+  return h("div", null,
+    h("div", { className: "card" },
+      h("div", { className: "row", style: { justifyContent: "space-between", alignItems: "center", marginTop: 0 } },
+        h("div", null, h("div", { className: "lbl" }, "درجتك"), h("div", { className: "score" }, ev.overall + "/10")),
+        h("div", { className: "muted", style: { textAlign: "left" } },
+          "وضوح: " + ev.clarity + " · أدب: " + ev.polite + " · مناسبة للموقف: " + ev.fit))),
+    ev.secs != null && h("div", { className: "muted" }, "ردك جه في " + ev.secs + " ثانية" + (ev.secs <= 5 ? " ✅ سريع، عاش يا بطل!" : " · حاول تبدأ أسرع المرة الجاية")),
+    h("div", { className: "card" },
+      h("div", { className: "lbl" }, "اللي إنت قلته (Live transcript)"),
+      h("div", { className: "live" }, said.trim() || "ماقلتش حاجة، جرب تاني")),
+    h("div", { className: "card" },
+      h("div", { className: "lbl" }, "الطريقة الأسهل والأشيك في الشغل"),
+      h(Layers, { en: b.en, ph: b.ph, eg: b.eg })),
+    ev.hits.map((m, k) => h("div", { key: k, className: "card", style: { background: "#fffbeb" } },
+      h("div", { className: "lbl bad" }, '⚠️ ترجمة حرفية من العربي: "' + m.bad + '"'),
+      h(Layers, { en: m.en, ph: m.ph, eg: m.eg }))),
+    h("div", { className: "card" },
+      h("div", { className: "lbl" }, "شرح سريع بالمصري"),
+      h("div", { className: "eg" }, expl),
+      h(ArBtn, { text: expl })),
+    h("button", { className: "btn p full", onClick: () => onNext() }, last ? "خلصت الموقف ✓ (شوف النتيجة)" : "الدور الجاي ←"));
+}
+
+function Runner({ sc, fluency, eyesFree, onBack, onTurn, onFinish }) {
+  const T = sc.turns;
+  const [i, setI] = useState(0);
+  const [sec, setSec] = useState(5);
+  const [help, setHelp] = useState(false);
+  const [said, setSaid] = useState(null);
+  const [ev, setEv] = useState(null);
+  const [scores, setScores] = useState([]);
+  const t0 = useRef(Date.now());
+  const t = T[i];
+  useEffect(() => {
+    setSaid(null); setEv(null); setHelp(false); setSec(5); t0.current = Date.now();
+    if (!fluency) return;
+    const id = setInterval(() => setSec((s) => (s > 0 ? s - 1 : 0)), 1000);
+    return () => clearInterval(id);
+  }, [i, fluency]);
+  const helperShown = !eyesFree && (help || (fluency && sec <= 0 && said === null));
+  // Eyes-free: the colleague's line is spoken automatically at the start of each turn.
+  useEffect(() => { if (eyesFree) speak(T[i].c.en, "en", 0.85); }, [i, eyesFree]);
+  const finish = (txt) => {
+    const e = { ...evaluate(txt, t), secs: Math.round((Date.now() - t0.current) / 1000) };
+    setSaid(txt); setEv(e); onTurn(sc, e);
+  };
+  const next = () => {
+    const all = [...scores, ev.overall];
+    if (i + 1 < T.length) { setScores(all); setI(i + 1); }
+    else onFinish(sc, all);
+  };
+  return h("div", null,
+    h("div", { className: "row", style: { justifyContent: "space-between", alignItems: "center", marginTop: 0 } },
+      h("button", { className: "btn w", onClick: onBack }, "→ رجوع للمواقف"),
+      h("span", { className: "tag" }, "الدور " + (i + 1) + " من " + T.length)),
+    h("div", { className: "card", style: { marginTop: 12 } },
+      h("div", { className: "lbl" }, "🗣️ الموقف: " + sc.t),
+      h("p", { className: "muted" }, sc.sit),
+      h("div", { className: "lbl", style: { marginTop: 8 } }, "زميلك بيقول:"),
+      eyesFree && said === null
+        ? h("div", null,
+            h("p", { className: "muted" }, "اسمع الموقف وردّ من غير ما تبص. لو مش فاهم، اسمع الشرح بالمصري."),
+            h("div", { className: "row" }, h(PlayBtn, { text: t.c.en, rate: 0.85, lbl: "🔊 اسمع تاني (0.85x)" })),
+            h(ArBtn, { text: t.c.eg }))
+        : fluency && said === null && !helperShown
+        ? h("div", null,
+            h("p", { className: "en" }, t.c.en),
+            h("div", { className: "row" }, h(PlayBtn, { text: t.c.en, rate: 0.85, lbl: "Replay Audio 🔊 0.85x" })),
+            h("p", { className: "muted" }, "ركّز في الإنجليزي بس. النطق والشرح بيظهروا بعد 5 ثواني."))
+        : h(Sentence, { en: t.c.en, ph: t.c.ph, eg: t.c.eg })),
+    fluency && said === null && h("div", { className: "card", style: { background: "#f0fdfa" } },
+      h("b", null, sec > 0 ? "⏱ فاضل " + sec + " ثانية... حاول تبدأ من غير ما تبص" : "⏱ خلاص، الجمل الجاهزة ظهرت تحت")),
+    said === null && !eyesFree && h("button", { className: "btn w full", onClick: () => setHelp(!helperShown) },
+      helperShown ? "إخفاء الجمل الجاهزة" : "ساعدني أرد (جمل رد كاملة جاهزة للموقف)"),
+    helperShown && said === null && t.r.map((r, k) => h("div", { key: k, style: { marginTop: 12 } },
+      h("div", { className: "lbl" }, "جملة رد جاهزة " + (k + 1)),
+      h(Sentence, { en: r.en, ph: r.ph, eg: r.eg }))),
+    said === null
+      ? h("div", { style: { marginTop: 12 } }, h(Recorder, { onDone: finish, lang: "en" }))
+      : h("div", { style: { marginTop: 12 } }, h(Evaluation, { said, ev, onNext: next, last: i + 1 >= T.length })));
+}
+
+function Review({ bank, setSess, onScored, onNext }) {
+  const [queue] = useState(() => {
+    const now = Date.now();
+    return bank.filter((b) => !b.due || b.due <= now).sort((a, b) => (a.due || 0) - (b.due || 0)).slice(0, 5);
+  });
+  const [idx, setIdx] = useState(0);
+  const [hint, setHint] = useState(false);
+  const [res, setRes] = useState(null);
+  if (!queue.length) return h("div", { className: "card" },
+    h("p", { className: "muted" }, "مفيش جمل مستحقة للمراجعة النهارده. كمّل مواقف جديدة، والجمل اللي بتصححها هتتراجع في وقتها."),
+    h("button", { className: "btn p full", onClick: onNext }, "ابدأ المواقف ←"));
+  if (idx >= queue.length) return h("div", { className: "card" },
+    h("p", null, "خلصت المراجعة 👏"),
+    h("button", { className: "btn p full", onClick: onNext }, "المرحلة الجاية ←"));
+  const q = queue[idx];
+  const check = (txt) => {
+    const sc = Math.round(match(txt, q.en) * 10);
+    setRes({ sc });
+    onScored(q.id, sc);
+    setSess((s) => ({ ...s, review: [...s.review, { en: q.en, score: sc }] }));
+  };
+  return h("div", null,
+    h("div", { className: "card" },
+      h("div", { className: "lbl" }, "🧠 مراجعة قديمة (" + (idx + 1) + "/" + queue.length + ")"),
+      h("p", { className: "muted" }, q.sit || "جملة من الكورس"),
+      h("p", { className: "muted" }, "قول الجملة بالإنجليزي من غير ما تبص."),
+      h("button", { className: "btn w", onClick: () => setHint(!hint) }, "كشف النطق 🔤")),
+    hint && h("div", { className: "ph" }, q.ph),
+    !res
+      ? h(Recorder, { onDone: check, lang: "en" })
+      : h("div", null,
+          h("div", { className: "card" }, h("b", null, "درجتك: " + res.sc + "/10")),
+          h(Sentence, { en: q.en, ph: q.ph, eg: q.eg }),
+          h("button", { className: "btn p full", style: { marginTop: 12 }, onClick: () => { setIdx(idx + 1); setRes(null); setHint(false); } }, "الجملة الجاية ←")));
+}
+
+function Score({ sess, bank }) {
+  const r = sess.results;
+  const avg = r.length ? r.reduce((a, b) => a + b.score, 0) / r.length : 0;
+  const mastered = bank.filter((b) => b.mastered).length;
+  const fails = [...sess.review.filter((x) => x.score < 7).map((x) => x.en), ...r.filter((x) => x.score < 7).map((x) => x.t)];
+  return h("div", null,
+    h("div", { className: "card", style: { textAlign: "center" } },
+      h("div", { className: "lbl" }, "درجة اليوم"),
+      h("div", { className: "score" }, avg.toFixed(1) + "/10"),
+      h("p", { className: "muted" }, r.length ? "خلصت " + r.length + " موقف النهارده. كمّل كده يا بطل 💪" : "لسه مخلصتش مواقف النهارده.")),
+    h("div", { className: "card" }, h("b", null, "جمل متقنة في البنك: " + mastered)),
+    h("div", { className: "card" },
+      h("div", { className: "lbl" }, "مواقف هنراجع عليها بكرة"),
+      fails.length ? fails.map((f, k) => h("p", { key: k, className: "muted" }, f))
+                   : h("p", { className: "muted" }, "مفيش حاجة نراجعها بكرة، ممتاز!")));
+}
+
+function Practice({ st, upd, sess, setSess, onTurn, onFinish, onScored, stage, setStage, open, setOpen }) {
+  const mod = st.module;
+  const stages = ["مراجعة (7د)", "مواقف لايف (18د)", "تقييم اليوم (5د)"];
+  let body;
+  if (stage === 1) body = h(Review, { bank: st.bank, setSess, onScored, onNext: () => setStage(2) });
+  else if (stage === 3) body = h(Score, { sess, bank: st.bank });
+  else if (open) body = h(Runner, { sc: SC.find((x) => x.id === open), fluency: st.fluency, eyesFree: st.eyesFree, onBack: () => setOpen(null), onTurn, onFinish });
+  else body = h("div", null,
+    h("div", { className: "bar" }, MODS.map((m) => h("button", {
+      key: m.n, className: "btn" + (mod === m.n ? " p" : ""), onClick: () => upd({ module: m.n }),
+    }, (unlocked(st.best, m.n) ? "" : "🔒 ") + m.n + ". " + m.name))),
+    h("p", { className: "muted" }, MODS[mod - 1].desc),
+    SC.filter((s) => s.m === mod).map((s, k) => h("button", {
+      key: s.id, className: "card", style: { display: "block", width: "100%", textAlign: "right", cursor: "pointer", fontFamily: "inherit" },
+      onClick: () => setOpen(s.id),
+    },
+      h("div", { className: "lbl" }, "موقف " + (k + 1)),
+      h("b", null, s.t),
+      h("span", { className: "tag", style: { marginInlineStart: 8 } },
+        st.best[s.id] != null ? "أفضل درجة: " + st.best[s.id].toFixed(1) + "/10" : "لسه ماتدربتش"))));
+  return h("div", null,
+    h("div", { className: "bar", style: { marginBottom: 10 } }, stages.map((s, k) => h("button", {
+      key: k, className: "btn" + (stage === k + 1 ? " p" : ""), onClick: () => { setStage(k + 1); setOpen(null); },
+    }, (k + 1) + ". " + s))),
+    body);
+}
+
+function Translate({ onSave }) {
+  const [inp, setInp] = useState("");
+  const [res, setRes] = useState(null);
+  const [auto, setAuto] = useState(true);
+  const [saved, setSaved] = useState(false);
+  const [man, setMan] = useState({ en: "", ph: "", eg: "" });
+  const run = (txt) => {
+    const r = translate(txt);
+    setInp(txt); setSaved(false);
+    setRes(r ? { ...r, sit: txt } : { miss: true, sit: txt });
+    if (r && auto) { onSave([{ en: r.en, ph: r.ph, eg: r.eg, sit: txt, tag: "جملة شغلي المخصصة" }]); setSaved(true); }
+  };
+  const saveMan = () => {
+    if (!man.en.trim() || !man.ph.trim() || !man.eg.trim()) return;
+    onSave([{ en: man.en.trim(), ph: man.ph.trim(), eg: man.eg.trim(), sit: inp, tag: "جملة شغلي المخصصة" }]);
+    setSaved(true);
+  };
+  return h("div", null,
+    h("h2", null, "ترجم جملتك"),
+    h("p", { className: "muted" }, "اكتب بالعربي عشان تطلع جملة إنجليزي مهذبة، أو بالإنجليزي عشان تطلع شرحها بالمصري. التطبيق بيعرف لوحده."),
+    h("textarea", { rows: 3, value: inp, placeholder: "اكتب جملتك هنا...", onChange: (e) => setInp(e.target.value) }),
+    h("div", { className: "row" },
+      h("button", { className: "btn p", style: { flex: 1 }, onClick: () => run(inp) }, "ترجم ✨")),
+    h("p", { className: "lbl", style: { marginTop: 12 } }, "🎙️ قول الجملة بالعربي (تطلع إنجليزي)"),
+    h(Recorder, { onDone: (txt) => { if (txt) run(txt); }, lang: "ar", auto: true }),
+    h("p", { className: "lbl", style: { marginTop: 12 } }, "🎙️ قول الجملة بالإنجليزي (تطلع شرحها بالمصري)"),
+    h(Recorder, { onDone: (txt) => { if (txt) run(txt); }, lang: "en", auto: true }),
+    res && !res.miss && h("div", { style: { marginTop: 12 } },
+      h(Sentence, { en: res.en, ph: res.ph, eg: res.eg }),
+      h("label", { className: "muted", style: { display: "flex", gap: 8, alignItems: "center", marginTop: 8 } },
+        h("input", { type: "checkbox", checked: auto, onChange: (e) => setAuto(e.target.checked) }),
+        "احفظ تلقائي في بنك المواقف"),
+      h("button", { className: "btn p full", style: { marginTop: 8 }, onClick: () => { onSave([{ en: res.en, ph: res.ph, eg: res.eg, sit: res.sit, tag: "جملة شغلي المخصصة" }]); setSaved(true); } },
+        "احفظ ودربني عليها (Save & Train Me)"),
+      saved && h("p", { className: "good", style: { marginTop: 8 } }, "اتحفظت في بنك المواقف ✅ هتتراجع في المراجعة الجاية.")),
+    res && res.miss && h("div", { style: { marginTop: 12 } },
+      h("div", { className: "card" },
+        h("p", { className: "muted" }, "الجملة دي لسه مش في القاموس بتاعي. اكتب ترجمتها بالطريقة اللي تعرفها، وأنا أحفظها وأدربك عليها."),
+        h("input", { type: "text", placeholder: "الجملة بالإنجليزي", value: man.en, onChange: (e) => setMan({ ...man, en: e.target.value }) }),
+        h("input", { type: "text", placeholder: "النطق بالحروف العربية", value: man.ph, onChange: (e) => setMan({ ...man, ph: e.target.value }) }),
+        h("input", { type: "text", placeholder: "المعنى بالمصري", value: man.eg, onChange: (e) => setMan({ ...man, eg: e.target.value }) }),
+        h("button", { className: "btn p full", style: { marginTop: 10 }, onClick: saveMan }, "احفظ ودربني عليها (Save & Train Me)"),
+        saved && h("p", { className: "good" }, "اتحفظت ✅")))
+  );
+}
+
+function Bank({ st, onRemove, onRestore }) {
+  const [out, setOut] = useState("");
+  const [inp, setInp] = useState("");
+  const [msg, setMsg] = useState("");
+  return h("div", null,
+    h("h2", null, "بنك المواقف"),
+    h("div", { className: "card" },
+      h("div", { className: "lbl" }, "نقل بياناتي (Backup / Restore)"),
+      h("p", { className: "muted" }, "اعمل نسخة من بياناتك، وانسخها على موبايلك أو الكمبيوتر، وارجعها بالظبط."),
+      h("button", { className: "btn p full", onClick: () => { setOut(JSON.stringify(st)); setMsg("انسخ النص ده واحفظه، وفي الجهاز التاني الصقه تحت."); } }, "📤 نسخة احتياطية (Backup)"),
+      out && h("textarea", { rows: 3, readOnly: true, value: out, onFocus: (e) => e.target.select() }),
+      out && h("button", { className: "btn w full", onClick: () => { try { navigator.clipboard.writeText(out).then(() => setMsg("اتنسخت ✅"), () => setMsg("انسخ النص يدوياً من المربع.")); } catch (e) { setMsg("انسخ النص يدوياً من المربع."); } } }, "📋 انسخ النسخة"),
+      h("textarea", { rows: 3, value: inp, placeholder: "الصق النسخة هنا...", onChange: (e) => setInp(e.target.value) }),
+      h("button", { className: "btn w full", onClick: () => {
+        try {
+          const o = JSON.parse(inp);
+          if (!Array.isArray(o.bank)) throw new Error("bad");
+          onRestore(o); setInp(""); setMsg("اتحملت البيانات ✅");
+        } catch (e) { setMsg("النسخة دي مش سليمة. اتأكد إنك نسختها كاملة."); }
+      } }, "📥 رجّع البيانات (Restore)"),
+      msg && h("p", { className: "muted" }, msg)),
+    st.bank.length === 0
+      ? h("p", { className: "muted" }, "البنك فاضي. الجمل اللي بتصححها والترجمات اللي بتحفظها هتتسجل هنا.")
+      : st.bank.map((b) => h("div", { key: b.id, className: "card" },
+          h("div", { className: "row", style: { justifyContent: "space-between", alignItems: "center", marginTop: 0 } },
+            h("span", { className: "tag" }, b.tag || "جملة"),
+            b.mastered && h("span", { className: "tag", style: { background: "#d1fae5", color: "#065f46" } }, "✅ متقنة")),
+          h(Sentence, { en: b.en, ph: b.ph, eg: b.eg }),
+          h("button", { className: "btn w", style: { marginTop: 10 }, onClick: () => onRemove(b.id) }, "امسح الجملة")))
+  );
+}
+
+function Weekly({ log }) {
+  const week = Date.now() - 7 * 86400000;
+  const L = log.filter((x) => x.t >= week);
+  const days = new Set(L.map((x) => new Date(x.t).toDateString())).size;
+  const avg = L.length ? (L.reduce((a, b) => a + b.score, 0) / L.length).toFixed(1) : "—";
+  const cnt = {};
+  L.forEach((x) => x.hits.forEach((b) => { cnt[b] = (cnt[b] || 0) + 1; }));
+  const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  return h("div", { className: "card" },
+    h("div", { className: "lbl" }, "تقرير آخر 7 أيام"),
+    h("p", { className: "muted" }, "أيام تدربت فيها: " + days + " · ردود: " + L.length + " · متوسطك: " + avg + "/10"),
+    h("p", { className: "muted" }, top.length ? "أكتر غلطة بتكررها: " + top.map((t) => t[0] + " (" + t[1] + ")").join("، ") : "مفيش غلطات ترجمة حرفية الأسبوع ده، ممتاز!"));
+}
+
+function Progress({ st, upd }) {
+  const rows = MODS.map((m) => ({ ...m, ...modStat(st.best, m.n), open: unlocked(st.best, m.n) }));
+  const mastered = st.bank.filter((b) => b.mastered).length;
+  return h("div", null,
+    h("h2", null, "التقييم"),
+    h("div", { className: "card" },
+      h("div", { className: "lbl" }, "تقدمك"),
+      h("p", { className: "muted" }, "المواقف اللي اتدربت عليها: " + Object.keys(st.best).length + " من 24"),
+      h("p", { className: "muted" }, "جمل متقنة: " + mastered + " · الجمل المحفوظة: " + st.bank.length)),
+    h(Weekly, { log: st.log || [] }),
+    rows.map((r) => h("div", { key: r.n, className: "card" },
+      h("div", { className: "row", style: { justifyContent: "space-between", alignItems: "center", marginTop: 0 } },
+        h("b", null, r.n + ". " + r.name),
+        h("span", { className: "tag" }, r.open ? "مفتوح ✅" : "🔒 مقفول")),
+      h("p", { className: "muted" }, "اتعمل: " + r.done + "/" + r.total + (r.avg != null ? " · المتوسط: " + r.avg.toFixed(1) + "/10" : "")),
+      h("p", { className: "muted" }, "شرط الفتح: 4 مواقف على الأقل من الموديول اللي قبله بمتوسط 7.5/10."),
+      h("button", { className: "btn w full", onClick: () => upd({ module: r.n }) }, "افتح الموديول ده"))),
+    h("div", { className: "card" },
+      h("div", { className: "lbl" }, "تحدي الرد السريع (5-Sec Fluency Mode)"),
+      h("p", { className: "muted" }, "لما القلق يقل، شغّله. هتسمع الموقف، ولازم تبدأ الرد خلال 5 ثواني، وبعدها الجمل الجاهزة بتظهر."),
+      h("button", { className: "btn " + (st.fluency ? "p" : "w") + " full", onClick: () => upd({ fluency: !st.fluency }) },
+        st.fluency ? "شغّال ✅ (اضغط تقفله)" : "مقفول، اضغط تشغّله")),
+    h("div", { className: "card" },
+      h("div", { className: "lbl" }, "وضع بدون شاشة (Eyes-Free)"),
+      h("p", { className: "muted" }, "الموقف بيتسمع بس، ومش هتشوف الكلام إلا بعد ما ترد. مناسب لما تحس إنك بتعتمد على القراءة."),
+      h("button", { className: "btn " + (st.eyesFree ? "p" : "w") + " full", onClick: () => upd({ eyesFree: !st.eyesFree }) },
+        st.eyesFree ? "شغّال ✅ (اضغط تقفله)" : "مقفول، اضغط تشغّله")),
+    h("div", { className: "card" },
+      h("div", { className: "lbl" }, "اختبار الصوت"),
+      h("p", { className: "muted" }, "لو سمعت الجملة دي، الصوت شغال. لو ماسمعتش، اتأكد إن الموبايل مش على الصامت وإن الصوت عالي."),
+      h("button", { className: "btn w full", onClick: () => speak("Hello, this is a sound test.", "en", 0.85) }, "🔈 اختبار الصوت الإنجليزي"),
+      h("button", { className: "btn w full", onClick: () => speak("ده اختبار للصوت المصري.", "ar", 0.95) }, "🔈 اختبار الصوت المصري"),
+      h("button", { className: "btn p full", onClick: () => upd({ arVoice: st.arVoice === "device" ? "claude" : "device" }) },
+        "الصوت المصري: " + (st.arVoice === "device" ? "صوت الجهاز" : "صوت Claude") + " (اضغط تغيّره)")));
+}
+
+function PreCall({ onClose }) {
+  const [s, setS] = useState(180);
+  useEffect(() => { const id = setInterval(() => setS((x) => (x > 0 ? x - 1 : 0)), 1000); return () => clearInterval(id); }, []);
+  return h("div", { className: "modal", onClick: onClose },
+    h("div", { className: "sheet", onClick: (e) => e.stopPropagation() },
+      h("h2", null, "⚡ بروفة 3 دقايق قبل الاجتماع"),
+      h("p", { className: "muted" }, "اسمع كل جملة كذا مرة وقولها بصوت عالي. ركّز في الكلام، مش في الترجمة."),
+      h("div", { className: "score", style: { textAlign: "center" } }, Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0")),
+      RESCUE.map((r, k) => h("div", { key: k, style: { marginBottom: 12 } }, h(Sentence, { en: r.en, ph: r.ph, eg: r.eg }))),
+      h("button", { className: "btn p full", onClick: onClose }, "أنا جاهز ✅")));
+}
+
+function Install({ onClose }) {
+  return h("div", { className: "modal", onClick: onClose },
+    h("div", { className: "sheet", onClick: (e) => e.stopPropagation() },
+      h("h2", null, "تثبيت كتطبيق (Install)"),
+      h("div", { className: "card" },
+        h("div", { className: "lbl" }, "على iPhone (سفاري)"),
+        h("p", { className: "muted" }, "اضغط زرار المشاركة ⬆️ تحت، وبعدين اختار “Add to Home Screen” (إضافة للشاشة الرئيسية).")),
+      h("div", { className: "card" },
+        h("div", { className: "lbl" }, "على Android (كروم)"),
+        h("p", { className: "muted" }, "اضغط النقط التلاتة ⋮ فوق على اليمين، واختار “Install app” أو “Add to Home screen”.")),
+      h("p", { className: "muted" }, "ده اختصار على شاشتك بيفتح الصفحة، ومحتاج نت. مش تطبيق مستقل بيشتغل من غير نت."),
+      h("button", { className: "btn p full", onClick: onClose }, "تمام ✅")));
+}
+
+const NAV = [
+  { k: "practice", en: "Practice", ar: "التدريب", ic: "🎯" },
+  { k: "translate", en: "Translate", ar: "الترجمة", ic: "🌐" },
+  { k: "bank", en: "Memory Bank", ar: "بنك المواقف", ic: "🧠" },
+  { k: "progress", en: "Progress", ar: "التقييم", ic: "📊" },
+];
+
+function App() {
+  const [st, setSt] = useState(load);
+  const [tab, setTab] = useState("practice");
+  const [stage, setStage] = useState(() => (load().bank.length ? 1 : 2));
+  const [open, setOpen] = useState(null);
+  const [modal, setModal] = useState(null);
+  const [sess, setSess] = useState({ results: [], review: [] });
+  AR_PREF = st.arVoice || "claude";
+  useEffect(() => {
+    saveSt(st);
+    if (DB && SYNC_READY) {
+      clearTimeout(SAVE_T);
+      SAVE_T = setTimeout(() => { DB.doc(DBPATH).set({ json: JSON.stringify(st) }).catch(() => {}); }, 1500);
+    }
+  }, [st]);
+  useEffect(() => { try { window.claude && window.claude.use("tts").then((t) => { TTS = t || null; }).catch(() => {}); } catch (e) {} }, []);
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        const user = await window.claude.use("user"), db = await window.claude.use("db");
+        const uid = user && db ? await user.id() : null;
+        if (uid && alive) {
+          DB = db; DBPATH = "data/users/" + uid + "/progress"; // a document path: even segment count
+          const snap = await db.doc(DBPATH).get();
+          if (snap.exists && alive) {
+            const remote = JSON.parse(snap.data().json);
+            // Only adopt the saved copy into an empty device, so a fresh phone picks up your progress.
+            setSt((s) => (s.bank.length === 0 && Object.keys(s.best).length === 0 ? { ...DEF, ...remote } : s));
+          }
+        }
+      } catch (e) {}
+      SYNC_READY = true;
+    })();
+    return () => { alive = false; };
+  }, []);
+
+  const upd = (p) => setSt((s) => ({ ...s, ...p }));
+  const addBank = (cards) => setSt((s) => {
+    const have = new Set(s.bank.map((b) => b.en.toLowerCase()));
+    const add = [];
+    cards.forEach((c) => {
+      const k = c.en.toLowerCase();
+      if (!have.has(k)) { have.add(k); add.push({ ...c, id: "b" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), ok: 0, mastered: false, created: Date.now() }); }
+    });
+    return add.length ? { ...s, bank: [...add, ...s.bank] } : s;
+  });
+  const onTurn = (sc, e) => {
+    addBank([{ en: e.best.en, ph: e.best.ph, eg: e.best.eg, sit: sc.sit, tag: "تصحيح موقف" }]);
+    setSt((s) => ({ ...s, days: withToday(s.days), log: [...(s.log || []).slice(-499), { t: Date.now(), score: e.overall, kind: "موقف", hits: e.hits.map((x) => x.bad) }] }));
+  };
+  const onFinish = (sc, all) => {
+    const avg = all.reduce((a, b) => a + b, 0) / all.length;
+    setSt((s) => ({ ...s, days: withToday(s.days), best: { ...s.best, [sc.id]: s.best[sc.id] == null ? avg : Math.max(s.best[sc.id], avg) }, attempts: (s.attempts || 0) + 1 }));
+    setSess((x) => ({ ...x, results: [...x.results, { id: sc.id, t: sc.t, score: avg }] }));
+    setOpen(null);
+  };
+  // Spaced repetition: a pass doubles the gap (2, 4, 8... days); a miss brings it back now.
+  const onScored = (id, score) => setSt((s) => ({
+    ...s,
+    days: withToday(s.days),
+    log: [...(s.log || []).slice(-499), { t: Date.now(), score, kind: "مراجعة", hits: [] }],
+    bank: s.bank.map((b) => {
+      if (b.id !== id) return b;
+      const pass = score >= 7;
+      const iv = pass ? Math.max(1, (b.iv || 1) * 2) : 0;
+      return { ...b, ok: (b.ok || 0) + (pass ? 1 : 0), mastered: b.mastered || pass, iv, due: Date.now() + iv * 86400000 };
+    }),
+  }));
+  const onRemove = (id) => setSt((s) => ({ ...s, bank: s.bank.filter((b) => b.id !== id) }));
+  const onRestore = (o) => setSt({ ...DEF, ...o });
+
+  return h("div", { className: "app" },
+    h("header", { className: "hdr" },
+      h("div", { className: "row", style: { justifyContent: "space-between", alignItems: "center", marginTop: 0 } },
+        h("div", null,
+          h("div", { style: { fontSize: 18, fontWeight: 800 } }, "إنجليزي الشغل 💼"),
+          h("div", { style: { fontSize: 12, opacity: 0.85 } }, "A1 · 30 دقيقة كل يوم · 🔥 " + streakOf(st.days || []) + " يوم متواصل")),
+        h("button", { className: "btn w", style: { minHeight: 40, padding: "6px 10px", fontSize: 13 }, onClick: () => setModal("install") }, "تثبيت كتطبيق (Install)")),
+      h("button", { className: "btn amb full", style: { marginTop: 10 }, onClick: () => setModal("precall") }, "⚡ بروفة سريعة قبل الاجتماع (3-Min Pre-Call)")),
+    h("main", { className: "main" },
+      tab === "practice" && h(Practice, { st, upd, sess, setSess, onTurn, onFinish, onScored, stage, setStage, open, setOpen }),
+      tab === "translate" && h(Translate, { onSave: addBank }),
+      tab === "bank" && h(Bank, { st, onRemove, onRestore }),
+      tab === "progress" && h(Progress, { st, upd })),
+    h("nav", { className: "nav" }, NAV.map((n) => h("button", {
+      key: n.k, className: tab === n.k ? "on" : "", "aria-current": tab === n.k ? "page" : undefined, onClick: () => setTab(n.k),
+    }, h("span", { style: { fontSize: 18 } }, n.ic), h("span", null, n.en), h("span", null, "(" + n.ar + ")")))),
+    modal === "install" && h(Install, { onClose: () => setModal(null) }),
+    modal === "precall" && h(PreCall, { onClose: () => setModal(null) }));
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script>
+
+</body>
+</html>
