@@ -12,14 +12,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light}
-body{background:#fbfaf6;color:#1e293b;font-family:Cairo,system-ui,sans-serif;margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));line-height:1.6}
+body{background:#fbfaf6;color:#1e293b;font-family:Cairo,system-ui,sans-serif;font-size:17px;margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));line-height:1.6}
 h2{font-size:18px;margin:6px 0 10px}
 button{-webkit-tap-highlight-color:transparent}
 button:focus-visible,textarea:focus-visible{outline:3px solid #0d9488;outline-offset:2px}
 .app{max-width:28rem;margin:0 auto;min-height:100vh;padding-bottom:120px;box-sizing:border-box}
 .hdr{position:sticky;top:0;z-index:10;background:#0f766e;color:#fff;padding:14px 16px 14px;border-radius:0 0 20px 20px}
 .main{padding:12px 0}
-.card{background:#fff;border:1px solid #d6f0ec;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.card{background:#fff;border:1px solid #d6f0ec;border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
 .lbl{font-size:13px;font-weight:700;color:#0f766e;margin-bottom:4px}
 .en{font-family:Inter,system-ui,sans-serif;font-size:20px;font-weight:600;line-height:1.5;direction:ltr;text-align:left;color:#1e293b}
 .ph{font-size:18px;font-weight:700;color:#78350f;background:#fef3c7;border-radius:12px;padding:10px 12px;margin-top:8px;line-height:1.9}
@@ -482,6 +482,8 @@ function Sentence({ en, ph, eg }) {
     h(Layers, { en, ph, eg }),
     h("button", { className: "btn", style: { width: "100%", marginBottom: 4, background: "#f0fdfa" }, onClick: () => setChunk(!chunk) },
       "قسّم الجملة لمقطعين (Chunk-by-Chunk) " + (chunk ? "▲" : "▼")),
+    h("button", { className: "btn", style: { width: "100%", marginBottom: 4 }, onClick: () => speak([en, en, en].join(". "), "en", 0.85) },
+      "🔁 كرر 3 مرات بالبطيء"),
     chunk && h("div", null, parts.map((x) =>
       h("div", { key: x.n, className: "chunk" },
         h("p", { className: "en", style: { fontSize: 18 } }, x.e),
@@ -606,6 +608,8 @@ function RecorderDict({ dict, onDone, lang, auto }) {
 
 function Evaluation({ said, ev, onNext, last }) {
   const b = ev.best;
+  const sw = norm(expand(said)).map(canon);
+  const missing = [...new Set(norm(expand(b.en)).map(canon).filter((w) => !STOP.has(w) && !sw.includes(w)))];
   const expl = ev.overall >= 8
     ? "ممتاز يا بطل! الرد ده واضح ومهذب، والمدير أو العميل هيفهموك من أول مرة."
     : "قربت أوي! الجملة الأسهل بتتقال زي ما هي من غير ما تفكر كلمة بكلمة. احفظها وقولها كذا مرة.";
@@ -619,6 +623,9 @@ function Evaluation({ said, ev, onNext, last }) {
     h("div", { className: "card" },
       h("div", { className: "lbl" }, "اللي إنت قلته (Live transcript)"),
       h("div", { className: "live" }, said.trim() || "ماقلتش حاجة، جرب تاني")),
+    h("div", { className: "card" },
+      h("div", { className: "lbl" }, "ناقص في ردك"),
+      h("p", { className: "muted" }, missing.length ? missing.join(" · ") : "ردك فيه كل الكلمات المهمة ✅")),
     h("div", { className: "card" },
       h("div", { className: "lbl" }, "الطريقة الأسهل والأشيك في الشغل"),
       h(Layers, { en: b.en, ph: b.ph, eg: b.eg })),
@@ -764,7 +771,19 @@ function Practice({ st, upd, sess, setSess, onTurn, onFinish, onScored, stage, s
       h("b", null, s.t),
       h("span", { className: "tag", style: { marginInlineStart: 8 } },
         st.best[s.id] != null ? "أفضل درجة: " + st.best[s.id].toFixed(1) + "/10" : "لسه ماتدربتش"))));
+  const due = st.bank.filter((b) => !b.due || b.due <= Date.now()).length;
+  const nextSc = SC.find((s) => st.best[s.id] == null);
   return h("div", null,
+    !st.onboarded && h("div", { className: "card", style: { background: "#f0fdfa" } },
+      h("div", { className: "lbl" }, "أهلاً بيك 👋 ابدأ في دقيقتين"),
+      h("p", { className: "muted" }, "1. اضغط مواقف لايف واختار موقف."),
+      h("p", { className: "muted" }, "2. اسمع الزميل، واضغط ابدأ الكلام."),
+      h("p", { className: "muted" }, "3. قول ردك، وشوف الدرجة والتصحيح."),
+      h("button", { className: "btn p full", onClick: () => upd({ onboarded: true }) }, "فهمت، ابدأ ✅")),
+    h("div", { className: "card" },
+      h("div", { className: "lbl" }, "خطة اليوم"),
+      h("p", { className: "muted" }, "جمل مستحقة للمراجعة: " + due + " · الموقف الجاي: " + (nextSc ? nextSc.t : "خلصت كل المواقف 🎉")),
+      h("button", { className: "btn p full", onClick: () => { setStage(due ? 1 : 2); setOpen(null); } }, due ? "ابدأ بالمراجعة ←" : "ابدأ الموقف الجاي ←")),
     h("div", { className: "bar", style: { marginBottom: 10 } }, stages.map((s, k) => h("button", {
       key: k, className: "btn" + (stage === k + 1 ? " p" : ""), onClick: () => { setStage(k + 1); setOpen(null); },
     }, (k + 1) + ". " + s))),
